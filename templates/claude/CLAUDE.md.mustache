@@ -1,0 +1,177 @@
+# {{projectName}} - UniApp 开发指南
+
+> 本项目使用 UniApp + Vue {{vueVersion}} + uni-ui 构建
+
+## 技术栈
+
+- **框架**: UniApp (Vue {{vueVersion}})
+- **UI 组件**: uni-ui
+- **状态管理**: Vuex
+- **样式**: Less + rpx 适配
+- **请求**: uni.request 封装
+
+## 项目结构
+
+```
+src/
+├── pages/        # 页面文件
+├── components/   # 公共组件
+├── utils/        # 工具函数
+│   ├── request.js   # HTTP 请求
+│   ├── storage.js   # 本地存储
+│   ├── format.js    # 格式化
+│   └── validate.js  # 验证
+├── store/        # Vuex 状态管理
+├── api/          # API 接口
+└── config/       # 配置文件
+```
+
+## 开发规范
+
+### 页面开发
+
+1. 页面放在 `src/pages/{page-name}/index.vue`
+2. 页面名称使用 kebab-case
+3. 必须定义 `name` 属性，使用 PascalCase
+4. 样式使用 `lang="less" scoped`
+
+示例：
+```vue
+<template>
+  <view class="page-example">
+    <!-- 页面内容 -->
+  </view>
+</template>
+
+<script>
+export default {
+  name: 'ExamplePage',
+
+  data() {
+    return {}
+  },
+
+  onLoad() {},
+
+  methods: {}
+}
+</script>
+
+<style lang="less" scoped>
+.page-example {
+  /* 样式 */
+}
+</style>
+```
+
+### 组件开发
+
+1. 组件放在 `src/components/{ComponentName}/index.vue`
+2. 组件名使用 PascalCase
+3. props 必须定义类型和默认值
+4. 事件命名使用 kebab-case
+
+```vue
+<template>
+  <view class="my-component">
+    <text>{{ title }}</text>
+  </view>
+</template>
+
+<script>
+export default {
+  name: 'MyComponent',
+
+  props: {
+    title: {
+      type: String,
+      default: ''
+    }
+  }
+}
+</script>
+```
+
+### 样式规范
+
+1. 页面根类名: `page-{name}`
+2. 组件根类名: 组件名 kebab-case
+3. 使用 rpx 作为单位
+4. 颜色使用 uni.scss 变量
+
+```less
+.page-home {
+  padding: 24rpx;
+
+  .title {
+    font-size: 32rpx;
+    color: $uni-text-color;
+  }
+}
+```
+
+### API 请求
+
+使用封装的 http 工具:
+
+```javascript
+import http from '@/utils/request'
+
+// GET 请求
+const list = await http.get('/api/products', { page: 1 })
+
+// POST 请求
+const result = await http.post('/api/order', { productId: 1 })
+```
+
+### Vuex 使用
+
+```javascript
+import { mapState, mapGetters, mapActions } from 'vuex'
+
+export default {
+  computed: {
+    ...mapState('user', ['token']),
+    ...mapGetters('user', ['isLogin'])
+  },
+
+  methods: {
+    ...mapActions('user', ['login', 'logout'])
+  }
+}
+```
+
+## AI 辅助命令
+
+### 创建页面
+
+```bash
+npm run ai:page
+```
+
+交互式创建新页面，自动:
+- 创建页面文件
+- 更新 pages.json
+- 生成基础代码结构
+
+### 创建组件
+
+```bash
+npm run ai:component
+```
+
+根据描述生成组件代码
+
+### 生成 API
+
+```bash
+npm run ai:api
+```
+
+根据后端文档生成 API 请求代码
+
+## 常用链接
+
+- [UniApp 文档](https://uniapp.dcloud.net.cn/)
+- [uni-ui 文档](https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html)
+- [Vuex 文档](https://vuex.vuejs.org/)
