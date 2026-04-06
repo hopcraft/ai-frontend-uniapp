@@ -71,4 +71,4 @@ my-uniapp-project/
 
 ## License
 
-MIT
+MIT 协议
