@@ -1,254 +1,211 @@
 <template>
-  <view class="container">
+  <view class="page-home">
     <!-- 顶部欢迎区域 -->
-    <view class="welcome-section">
-      <text class="welcome-title">欢迎使用 {{ projectName }}</text>
-      <text class="welcome-subtitle">基于 UniApp + Vue3 的跨端应用</text>
+    <view class="header">
+      <text class="title">欢迎使用 UniApp + Claude Code</text>
+      <text class="subtitle">智能开发脚手架</text>
     </view>
 
-    <!-- 功能卡片 -->
-    <view class="feature-grid">
-      <view
-        v-for="(item, index) in features"
-        :key="index"
-        class="feature-card"
-        @click="handleFeatureClick(item)"
-      >
-        <text class="feature-icon">{{ item.icon }}</text>
-        <text class="feature-title">{{ item.title }}</text>
-        <text class="feature-desc">{{ item.description }}</text>
-      </view>
-    </view>
-
-    <!-- 快速开始 -->
-    <view class="quick-start">
-      <text class="section-title">快速开始</text>
-      <view class="code-block">
-        <text class="code-text">npm run dev:mp-weixin</text>
-      </view>
-      <text class="tip-text">运行以上命令启动微信小程序开发模式</text>
-    </view>
-
-    <!-- 技术栈 -->
-    <view class="tech-stack">
-      <text class="section-title">技术栈</text>
-      <view class="tech-list">
-        <view v-for="(tech, index) in techStack" :key="index" class="tech-item">
-          <text class="tech-name">{{ tech.name }}</text>
-          <text class="tech-version">{{ tech.version }}</text>
+    <!-- 功能特性展示 -->
+    <view class="features">
+      <view class="feature-item" v-for="(item, index) in features" :key="index">
+        <text class="icon">{{ item.icon }}</text>
+        <view class="content">
+          <text class="name">{{ item.name }}</text>
+          <text class="desc">{{ item.desc }}</text>
         </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="btn-primary" @click="goToDocs">查看文档</button>
+      <button class="btn-secondary" @click="goToGitHub">GitHub</button>
+    </view>
+
+    <!-- AI 辅助命令说明 -->
+    <view class="ai-commands" v-if="enableClaude">
+      <view class="section-title">AI 辅助命令</view>
+      <view class="command-item" v-for="(cmd, index) in aiCommands" :key="index">
+        <code>{{ cmd.command }}</code>
+        <text>{{ cmd.desc }}</text>
       </view>
     </view>
   </view>
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+
 export default {
+  name: 'IndexPage',
+
   data() {
     return {
-      projectName: 'UniApp Project',
       features: [
-        {
-          icon: '🚀',
-          title: '快速开发',
-          description: '基于 Vue3 + Vite，开发体验更流畅',
-          url: ''
-        },
-        {
-          icon: '📱',
-          title: '多端支持',
-          description: '一套代码，多端运行',
-          url: ''
-        },
-        {
-          icon: '🖼️',
-          title: '组件丰富',
-          description: '内置 uni-ui 组件库',
-          url: ''
-        },
-        {
-          icon: '🔒',
-          title: '类型安全',
-          description: '支持 TypeScript',
-          url: ''
-        }
+        { icon: '🚀', name: '快速启动', desc: '预置最佳实践配置' },
+        { icon: '🤖', name: 'AI 辅助', desc: 'Claude Code 深度集成' },
+        { icon: '📦', name: '功能模块', desc: '按需选择功能模板' },
+        { icon: '🎨', name: 'uni-ui', desc: '官方组件库支持' }
       ],
-      techStack: [
-        { name: 'Vue', version: '^3.3.0' },
-        { name: 'UniApp', version: '3.0.0-alpha' },
-        { name: 'Vuex', version: '^4.1.0' },
-        { name: 'Vite', version: '^4.x' }
+      aiCommands: [
+        { command: 'npm run ai:page', desc: '创建新页面' },
+        { command: 'npm run ai:component', desc: '生成组件代码' },
+        { command: 'npm run ai:api', desc: '生成 API 请求代码' }
       ]
     }
   },
 
+  computed: {
+    ...mapGetters('user', ['isLogin']),
+    enableClaude() {
+      return true
+    }
+  },
+
   onLoad() {
-    console.log('首页加载')
+    console.log('Index page loaded')
   },
 
   methods: {
-    handleFeatureClick(item) {
-      if (item.url) {
-        uni.navigateTo({
-          url: item.url
-        })
-      } else {
-        uni.showToast({
-          title: '功能开发中',
-          icon: 'none'
-        })
-      }
+    goToDocs() {
+      uni.navigateTo({
+        url: '/pages/docs/index'
+      })
+    },
+    goToGitHub() {
+      uni.navigateTo({
+        url: '/pages/github/index'
+      })
     }
   }
 }
 </script>
 
-<style lang="scss">
-.container {
+<style lang="less" scoped>
+.page-home {
   min-height: 100vh;
+  padding: 40rpx;
   background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
-  padding: 40rpx 30rpx;
 }
 
-/* 欢迎区域 */
-.welcome-section {
+.header {
   text-align: center;
   padding: 60rpx 0;
 
-  .welcome-title {
+  .title {
     display: block;
-    font-size: 48rpx;
+    font-size: 40rpx;
     font-weight: bold;
     color: #333;
-    margin-bottom: 20rpx;
+    margin-bottom: 16rpx;
   }
 
-  .welcome-subtitle {
+  .subtitle {
     display: block;
     font-size: 28rpx;
     color: #666;
   }
 }
 
-/* 功能卡片 */
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30rpx;
-  margin-bottom: 60rpx;
-}
+.features {
+  margin: 40rpx 0;
 
-.feature-card {
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 40rpx 30rpx;
-  text-align: center;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
+  .feature-item {
+    display: flex;
+    align-items: center;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
 
-  &:active {
-    transform: scale(0.98);
-  }
+    .icon {
+      font-size: 48rpx;
+      margin-right: 24rpx;
+    }
 
-  .feature-icon {
-    display: block;
-    font-size: 60rpx;
-    margin-bottom: 20rpx;
-  }
+    .content {
+      flex: 1;
 
-  .feature-title {
-    display: block;
-    font-size: 32rpx;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 12rpx;
-  }
+      .name {
+        display: block;
+        font-size: 30rpx;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8rpx;
+      }
 
-  .feature-desc {
-    display: block;
-    font-size: 24rpx;
-    color: #999;
-    line-height: 1.4;
+      .desc {
+        display: block;
+        font-size: 26rpx;
+        color: #999;
+      }
+    }
   }
 }
 
-/* 快速开始 */
-.quick-start {
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 40rpx;
-  margin-bottom: 40rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+.actions {
+  display: flex;
+  gap: 24rpx;
+  margin: 60rpx 0;
 
-  .section-title {
-    display: block;
-    font-size: 36rpx;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 30rpx;
-  }
+  button {
+    flex: 1;
+    height: 88rpx;
+    line-height: 88rpx;
+    border-radius: 44rpx;
+    font-size: 30rpx;
+    border: none;
 
-  .code-block {
-    background: #2d3748;
-    border-radius: 12rpx;
-    padding: 30rpx;
-    margin-bottom: 20rpx;
-
-    .code-text {
-      font-family: 'Courier New', monospace;
-      font-size: 28rpx;
-      color: #68d391;
+    &::after {
+      border: none;
     }
   }
 
-  .tip-text {
-    display: block;
-    font-size: 26rpx;
-    color: #666;
+  .btn-primary {
+    background: #2979ff;
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #f0f0f0;
+    color: #333;
   }
 }
 
-/* 技术栈 */
-.tech-stack {
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 40rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+.ai-commands {
+  margin-top: 40rpx;
+  padding: 32rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
 
   .section-title {
-    display: block;
-    font-size: 36rpx;
-    font-weight: 600;
+    font-size: 30rpx;
+    font-weight: 500;
     color: #333;
-    margin-bottom: 30rpx;
+    margin-bottom: 24rpx;
   }
 
-  .tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20rpx;
-  }
-
-  .tech-item {
+  .command-item {
     display: flex;
     align-items: center;
-    background: #f7fafc;
-    border-radius: 10rpx;
-    padding: 20rpx 30rpx;
+    margin-bottom: 16rpx;
 
-    .tech-name {
-      font-size: 28rpx;
-      color: #333;
-      font-weight: 500;
+    code {
+      display: inline-block;
+      padding: 8rpx 16rpx;
+      background: #fff;
+      border-radius: 8rpx;
+      font-family: monospace;
+      font-size: 24rpx;
+      color: #2979ff;
       margin-right: 16rpx;
     }
 
-    .tech-version {
-      font-size: 24rpx;
-      color: #999;
-      background: #e2e8f0;
-      padding: 4rpx 12rpx;
-      border-radius: 6rpx;
+    text {
+      font-size: 26rpx;
+      color: #666;
     }
   }
 }
