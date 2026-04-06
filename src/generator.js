@@ -10,7 +10,7 @@ const TEMPLATES_DIR = path.join(__dirname, '../templates')
  * 生成项目
  */
 async function generateProject(options) {
-  const { projectName, targetDir } = options
+  const { projectName, targetDir, useDefaults } = options
 
   // 检查目录是否已存在
   if (await exists(targetDir)) {
@@ -20,8 +20,20 @@ async function generateProject(options) {
     }
   }
 
-  // 交互式问答
-  const answers = await askQuestions({ projectName })
+  // 交互式问答或使用默认配置
+  let answers
+  if (useDefaults) {
+    answers = {
+      projectName,
+      vueVersion: 'vue3',
+      uiFramework: 'uni-ui',
+      features: [],
+      enableTypescript: false,
+      enableClaude: true
+    }
+  } else {
+    answers = await askQuestions({ projectName })
+  }
   const templateData = createTemplateData(answers)
 
   console.log(chalk.gray('\n📦 正在生成项目...'))
