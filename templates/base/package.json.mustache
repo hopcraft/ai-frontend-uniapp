@@ -1,0 +1,30 @@
+{
+  "name": "{{projectName}}",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "dev:mp-weixin": "uni build --watch --minimize -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "dev:h5": "uni build --watch --minimize -p h5",
+    "build:h5": "uni build -p h5",
+    "ai:page": "claude-code-agent page-creator",
+    "ai:component": "claude-code-agent component-generator",
+    "ai:api": "claude-code-agent api-codegen"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-4010520240409001",
+    "@dcloudio/uni-app-plus": "3.0.0-alpha-4010520240409001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-4010520240409001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-4010520240409001",
+    "vue": "^3.3.0",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.0",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-4010520240409001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-4010520240409001",
+    "less": "^4.2.0",
+    "sass": "^1.69.0"
+  }
+}
