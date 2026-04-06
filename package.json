@@ -6,17 +6,33 @@
   "bin": {
     "create-uniapp-claude": "./bin/create-uniapp-claude.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "uniapp",
     "claude",
     "scaffold",
-    "cli"
+    "cli",
+    "vue",
+    "miniprogram"
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/create-uniapp-claude.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/create-uniapp-claude/issues"
+  },
+  "homepage": "https://github.com/yourusername/create-uniapp-claude#readme",
   "dependencies": {
     "chalk": "^4.1.2",
     "commander": "^11.0.0",
